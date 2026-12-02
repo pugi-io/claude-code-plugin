@@ -1,6 +1,6 @@
 # Pugi workspace guidance
 
-This checkout's instructions apply in standalone clones and linked worktrees. To find shared workspace instructions, locate the primary checkout through Git's common directory, then search its ancestors. Do not assume `../AGENTS.md` from the current worktree is the workspace file: a linked worktree may live under `.worktrees/` or another directory.
+This checkout's instructions apply in standalone clones and linked worktrees. To find Pugi workspace instructions, locate the primary checkout through Git's common directory, then search its ancestors for the unique Pugi marker. Do not treat an arbitrary ancestor `AGENTS.md` as Pugi policy, or assume `../AGENTS.md` from the current worktree is the workspace file: a linked worktree may live under `.worktrees/` or another directory.
 
 Run this from any directory inside the checkout:
 
@@ -22,7 +22,8 @@ fi
 search_dir=$(dirname "$main_checkout")
 shared_agents=
 while :; do
-  if [ -f "$search_dir/AGENTS.md" ]; then
+  if [ -f "$search_dir/AGENTS.md" ] &&
+    grep -F '# Pugi workspace instructions' "$search_dir/AGENTS.md" >/dev/null 2>&1; then
     shared_agents="$search_dir/AGENTS.md"
     break
   fi
@@ -38,4 +39,4 @@ else
 fi
 ```
 
-Read the path printed by the command when a shared file is found. If none is found, follow this repository's instructions and the relevant module guidance. Derive workflow and validation details from current repository files and preserve existing local changes.
+Read the path printed by the command when a shared file is found. The exact `# Pugi workspace instructions` heading is the marker; other ancestor `AGENTS.md` files may belong to unrelated workspaces and are ignored. If no marked shared file is found, follow this repository's instructions and the relevant module guidance. Derive workflow and validation details from current repository files and preserve existing local changes.
