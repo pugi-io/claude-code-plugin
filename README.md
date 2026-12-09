@@ -20,7 +20,7 @@ The first tool call opens a Pugi sign-in page in your browser (OAuth). If you do
 | `build-website` | Turns your brief into a built website with a preview link |
 | `change-and-publish` | Edits a site Pugi built, publishes it on its public address, lists what is published |
 | `security-check` | Grades a public website's HTTPS, headers, cookies and exposed keys; finds leaked secrets, vulnerable dependencies and risky code in a public GitHub repository |
-| `make-logo` | Makes four logo concepts for a business name, usable in a site build |
+| `make-logo` | Makes four logo concepts for a business name; view and download them on your Pugi brand page, or use one in a site build |
 | `start-from-template` | Searches the public Pugi catalogue for a site to start from |
 
 In Claude Code the skills are also available as `/pugi:build-website`, `/pugi:change-and-publish`, `/pugi:security-check`, `/pugi:make-logo` and `/pugi:start-from-template`.
