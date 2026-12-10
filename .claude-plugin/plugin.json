@@ -1,8 +1,8 @@
 {
   "name": "pugi",
   "displayName": "Pugi",
-  "version": "1.2.0",
-  "description": "Build a website from a brief, change it and put it live, check a public website or GitHub repository for security issues, make logos, and search the Pugi catalogue of sites to start from.",
+  "version": "1.3.0",
+  "description": "Build a website from a brief, change it and put it live, check a public website or GitHub repository for security issues, and search the Pugi catalogue of sites to start from.",
   "author": {
     "name": "Pugi Inc.",
     "email": "support@pugi.io",
@@ -11,7 +11,7 @@
   "homepage": "https://pugi.io",
   "repository": "https://github.com/pugi-io/claude-code-plugin",
   "license": "MIT",
-  "keywords": ["website", "website-builder", "publish", "security", "logo", "pugi"],
+  "keywords": ["website", "website-builder", "publish", "security", "pugi"],
   "icon": "./icon.png",
   "documentationUrl": "https://docs.pugi.io",
   "supportUrl": "https://pugi.io/support",
