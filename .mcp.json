@@ -2,7 +2,7 @@
   "mcpServers": {
     "pugi": {
       "type": "http",
-      "url": "https://api.pugi.io/api/agent/v1/mcp"
+      "url": "https://api.pugi.io/api/agent/v1/mcp/claude-plugin"
     }
   }
 }
