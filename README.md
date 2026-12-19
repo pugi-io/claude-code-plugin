@@ -38,13 +38,16 @@ Claude collects a brief and starts the build. A build card in the chat shows pro
 
 ## Spending and publishing
 
-Three tools can spend money from your Pugi plan allowance or prepaid credit: `build_site`, `edit` and `scan_repo` (after 3 included repository checks a day), plus the build card's **Try again**. Pugi's server holds them to fixed limits:
+**Spending is off until you switch it on in Pugi Settings → AI assistants; you set a daily limit (up to $50); each build or change asks first and reports what it charged.**
 
-- **At most $15 per action.** A build or change never runs with a higher ceiling; on prepaid credit you pay the actual cost, usually less.
-- **At most $50 per account per day** (UTC). Each started action counts toward the day at its ceiling.
-- Over either limit the tool runs nothing and charges nothing. Every answer from a spending tool states what was charged and how much of today's limit is left; `get_balance` shows it too.
+Three tools can spend money from your Pugi plan allowance or prepaid credit: `build_site`, `edit` and `scan_repo` (after 3 included repository checks a day), plus the build card's **Try again**.
 
-These tools are marked as tools that change things, so Claude asks you before each call unless you set that tool to always allow. To turn spending off, set those tools to **Blocked** under Tool permissions on the Pugi connector's page in Claude (in Claude Code, deny them in `/permissions`).
+- **The switch.** Turn on **Allow AI assistants to spend** at https://app.pugi.io/settings/integrations#ai-assistants. It is off for every new account; while it is off, those tools run nothing, charge nothing and answer with the address of that setting. The other tools keep working. Only you can switch it, signed in to Pugi.
+- **Your daily limit**, from $1 to $50 (default $20, UTC day). Each started action counts toward the day at its ceiling.
+- **At most $15 per action**, and never above your daily limit. On prepaid credit you pay the actual cost, usually less.
+- Over a limit the tool runs nothing and charges nothing. Every answer from a spending tool states what was charged and how much of today's limit is left; `get_balance` shows it too.
+
+These tools are marked as tools that change things, so Claude asks you before each call unless you set that tool to always allow. You can also set those tools to **Blocked** under Tool permissions on the Pugi connector's page in Claude (in Claude Code, deny them in `/permissions`).
 
 Publishing: only `publish` and the build card's **Publish** button put a site on the public internet, at its pugi.app address, after Pugi's security check of that code. A build stays on a private preview until then. No tool sends email, deletes anything, takes a card payment or changes account access. `buy_credits_link` only returns a checkout link that you open and pay yourself.
 

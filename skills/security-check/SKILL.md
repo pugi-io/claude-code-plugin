@@ -13,7 +13,7 @@ Website (`scan_url`, free):
 GitHub repository (`scan_repo`):
 
 1. Needs a public repository on github.com (up to 50 MB) and an optional branch name (`ref`). Private repositories, other hosts, tags and commit SHAs are not supported.
-2. Allowance: each account has 3 included checks a day; beyond that a check costs $1 from the plan allowance or prepaid credit, charged only when it finishes, within Pugi's limits of $15 per action and $50 per account per day. When the free checks are used up, say that the next one is paid and let the user decide before you call.
+2. Allowance: each account has 3 included checks a day; beyond that a check costs $1 from the plan allowance or prepaid credit, charged only when it finishes, once the user has switched spending on in Pugi Settings → AI assistants, within $15 per action and the user's daily limit (up to $50). When the free checks are used up, say that the next one is paid and let the user decide before you call.
 3. Call `scan_repo` with `repo_url` and a fresh `idempotency_key` (8–128 characters: letters, digits, dots, underscores, colons or hyphens). If the check is still running, call again with the same `repo_url`, `ref` and key to collect the result. Never mint a new key for the same check on a timeout.
 4. Report each finding with its severity, file and line or dependency, and a fix hint.
 
