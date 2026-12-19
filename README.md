@@ -44,7 +44,7 @@ Three tools can spend money from your Pugi plan allowance or prepaid credit: `bu
 - **At most $50 per account per day** (UTC). Each started action counts toward the day at its ceiling.
 - Over either limit the tool runs nothing and charges nothing. Every answer from a spending tool states what was charged and how much of today's limit is left; `get_balance` shows it too.
 
-These tools are marked as tools that change things, so Claude asks you before each call unless you set that tool to always allow. To turn spending off, turn those tools off in Claude's connector settings (in Claude Code, deny them in `/permissions`).
+These tools are marked as tools that change things, so Claude asks you before each call unless you set that tool to always allow. To turn spending off, set those tools to **Blocked** under Tool permissions on the Pugi connector's page in Claude (in Claude Code, deny them in `/permissions`).
 
 Publishing: only `publish` and the build card's **Publish** button put a site on the public internet, at its pugi.app address, after Pugi's security check of that code. A build stays on a private preview until then. No tool sends email, deletes anything, takes a card payment or changes account access. `buy_credits_link` only returns a checkout link that you open and pay yourself.
 
