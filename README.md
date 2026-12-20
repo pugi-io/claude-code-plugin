@@ -36,13 +36,26 @@ In Claude Code the skills are also available as `/pugi:build-website`, `/pugi:ch
 
 Claude collects a brief and starts the build. A build card in the chat shows progress and the preview as the build runs; a site usually takes several minutes. You review the preview, ask for changes, and publishing happens only when you ask for it. When a site needs a logo, Pugi designs it as part of the site. Web apps are built in the Pugi console, not through this plugin.
 
-## Pricing and billing
+## Spending and publishing
 
-Website checks and catalogue search are free. Repository checks have a free daily allowance, then cost prepaid credit. Website builds and edits are included on a Pugi plan; on a prepaid-credit account they are billed by actual cost and never above the limit you set. Current prices and allowances: https://pugi.io/pricing. No tool charges a card by itself: when credit is missing, Claude shows you a checkout link, and you decide.
+**Spending is off until you switch it on in Pugi Settings → AI assistants; you set a daily limit (up to $50); each build or change asks first and reports what it charged.**
+
+Three tools can spend money from your Pugi plan allowance or prepaid credit: `build_site`, `edit` and `scan_repo` (after 3 included repository checks a day), plus the build card's **Try again**.
+
+- **The switch.** Turn on **Allow AI assistants to spend** at https://app.pugi.io/settings/integrations#ai-assistants. It is off for every new account; while it is off, those tools run nothing, charge nothing and answer with the address of that setting. The other tools keep working. Only you can switch it, signed in to Pugi.
+- **Your daily limit**, from $1 to $50 (default $20, UTC day). Each started action counts toward the day at its ceiling.
+- **At most $15 per action**, and never above your daily limit. On prepaid credit you pay the actual cost, usually less.
+- Over a limit the tool runs nothing and charges nothing. Every answer from a spending tool states what was charged and how much of today's limit is left; `get_balance` shows it too.
+
+These tools are marked as tools that change things, so Claude asks you before each call unless you set that tool to always allow. You can also set those tools to **Blocked** under Tool permissions on the Pugi connector's page in Claude (in Claude Code, deny them in `/permissions`).
+
+Publishing: only `publish` and the build card's **Publish** button put a site on the public internet, at its pugi.app address, after Pugi's security check of that code. A build stays on a private preview until then. No tool sends email, deletes anything, takes a card payment or changes account access. `buy_credits_link` only returns a checkout link that you open and pay yourself.
+
+Website checks, catalogue search, status and publishing are free. Current prices: https://pugi.io/pricing.
 
 ## Data and privacy
 
-The plugin itself stores nothing and runs no code on your machine. The tools send what you give them to Pugi's API at `api.pugi.io` over HTTPS: your brief and change instructions, the URL or repository you ask to check, and your catalogue query. Pugi keeps the sites it builds and the check results on your account so you can come back to them. Nothing else from the conversation is sent. Authentication uses OAuth 2.0 with your Pugi account; you can disconnect the app at any time from your Pugi account settings. Details: [privacy policy](https://pugi.io/privacy) and [terms](https://pugi.io/terms).
+The plugin itself stores nothing and runs no code on your machine. The tools send what you give them to Pugi's API at `api.pugi.io` over HTTPS: your brief and change instructions, the URL or repository you ask to check, and your catalogue query. Pugi keeps the sites it builds and the check results on your account so you can come back to them. A website check's summary (host, grade and counts) can be opened by anyone with its share link. A contact or booking form on a site Pugi builds saves each visitor's message to the site owner's Pugi account and emails it to the owner. Nothing else from the conversation is sent. Authentication uses OAuth 2.1 with your Pugi account. To disconnect, remove the connector in Claude (in Claude Code, `/mcp`); to have Pugi end every access it gave, write to support@pugi.io. Details: [privacy policy](https://pugi.io/privacy) and [terms](https://pugi.io/terms).
 
 ## Support
 

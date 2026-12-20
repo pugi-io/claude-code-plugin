@@ -8,7 +8,7 @@ Use the `edit`, `publish`, `publish_status` and `job_status` tools from the conn
 To change a site:
 
 1. Identify the site by the `job_id` of its build or latest edit, or its `project_id`. If the user does not know it, `publish_status` lists the account's published projects.
-2. Call `edit` with `instruction` (the change in plain words, 10–8000 characters) and a fresh `idempotency_key`; reuse the key on a retry. On a plan edits are included; on prepaid credit an edit is billed by actual cost and never above `max_usd`. Set `max_usd` only when the user names a limit.
+2. Call `edit` with `instruction` (the change in plain words, 10–8000 characters) and a fresh `idempotency_key`; reuse the key on a retry. An edit spends the plan allowance or prepaid credit, by actual cost and never above `max_usd`, once the user has switched spending on in Pugi Settings → AI assistants, within $15 per action and the user's daily limit (up to $50). Set `max_usd` only when the user names a limit.
 3. An edit takes a few minutes and answers with a `job_id`. Where the chat shows a Pugi build card (claude.ai), it updates on its own; call `job_status` only when the user asks or when you need the result. Where there is no card (Claude Code), call `job_status` about once a minute until the state is final. Show the new `preview_url` when it is ready.
 
 To put a site live:
